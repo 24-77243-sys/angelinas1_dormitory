@@ -1,0 +1,6 @@
+.signup-link{text-align:center;color:#87948e;font-size:12px;margin:24px 0 12px}.signup-link a{font-weight:700;color:var(--teal)}.login-card:has([name="action"][value="register"]){padding:20px 0}.login-card:has([name="action"][value="register"]) form{gap:14px;margin-top:22px}.login-card:has([name="action"][value="register"]) input{padding:11px 13px}.login-card:has([name="action"][value="register"]) .muted{line-height:1.7}.login-layout:has([name="action"][value="register"]) .login-story{min-height:100vh}@media(max-width:580px){.login-layout:has([name="action"][value="register"]) .login-story{min-height:90px}.login-card:has([name="action"][value="register"]){padding:0}}
+.login-card:has([name="action"][value="login"]) button.full{text-align:center;justify-content:center}
+.auth-card .login-card .login-terms{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0;font-size:12px;line-height:1.5}
+.auth-card .login-card .login-terms input[type="checkbox"]{width:16px;height:16px;flex:0 0 16px;margin:0;padding:0;accent-color:var(--red-primary,var(--teal))}
+.auth-card .login-card .login-terms a{text-decoration:underline}
+.auth-card .login-card button[data-login-submit]:disabled{cursor:not-allowed}

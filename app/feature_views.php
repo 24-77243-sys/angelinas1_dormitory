@@ -194,7 +194,6 @@ function reports_view(): void {
     echo '<div class="stats">';foreach([['Payments collected',$collected],['GCash collections',$gcash],['Cash payments',$cash]] as $summary)echo '<article class="stat"><div><span>'.e($summary[0]).'</span></div><strong class="countup" data-countup-target="'.$summary[1].'" data-countup-format="money">'.money($summary[1]).'</strong><small>'.e($from).' – '.e($to).'</small></article>';echo '</div>';
     echo '<div class="notice">Collections include confirmed rent and utility payments. Pending submissions, security deposits, and voided records are excluded.</div>';
     collection_charts($from,$to,$cash,$gcash);
-    monthly_collection_forecast();
     $collectionParams='&from='.urlencode($from).'&to='.urlencode($to);
     echo '<div class="report-actions no-print"><button type="button" data-print>Print report</button><a class="button" href="?export=collections'.$collectionParams.'">Export collections CSV</a></div>';
     section_start('Collections register',count($payments).' payments');echo '<div class="table-wrap"><table><thead><tr><th>Receipt</th><th>Tenant</th><th>Date</th><th>Method</th><th>Amount</th><th>Received by</th></tr></thead><tbody>';if(!$payments)empty_row(6);

@@ -9,18 +9,11 @@ themeChoices.forEach(button=>button.addEventListener('click',()=>{
 }));
 themeChoices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===document.documentElement.dataset.theme)));
 document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(button.dataset.copy);button.textContent='Copied ✓';}catch{button.textContent='Number: '+button.dataset.copy;}}));
-document.querySelectorAll('form[data-register-consent]').forEach(form=>{
- const checkbox=form.querySelector('[data-register-consent-checkbox]');
- const fields=Array.from(form.querySelectorAll('input[required]:not([data-register-consent-checkbox])'));
- if(!checkbox||!fields.length)return;
- const update=()=>{
-  const ready=fields.every(field=>field.checkValidity());
-  if(!ready)checkbox.checked=false;
-  checkbox.disabled=!ready;
- };
- form.addEventListener('input',update);
- form.addEventListener('change',update);
- update();
+document.querySelectorAll('form[data-login-consent]').forEach(form=>{
+ const checkbox=form.querySelector('[data-login-consent-checkbox]'),submitButton=form.querySelector('[data-login-submit]');
+ if(!checkbox||!submitButton)return;
+ const update=()=>{submitButton.disabled=!checkbox.checked;};
+ checkbox.addEventListener('change',update);update();
 });
 document.querySelectorAll('[data-tenant-room]').forEach(roomSelect=>{
  const form=roomSelect.closest('form'),bedSelect=form?.querySelector('[data-tenant-bed]'),status=form?.querySelector('[data-tenant-bed-status]'),submitButton=form?.querySelector('.form-actions button');

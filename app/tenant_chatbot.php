@@ -591,9 +591,9 @@ function tenant_chatbot_format_answer(string $intent, string $language, array $d
             'taglish' => 'Sa Make a Payment, piliin ang GCash/QR at gamitin sa GCash yung official payment QR na ipinapakita. Hindi payment confirmation ang pag-scan. Pagkatapos magbayad, i-submit ang details at reference for staff verification; magbabago lang ang balance kapag approved.',
         ],
         'tenant_qr' => [
-            'english' => 'Ask a Staff member to scan your active tenant QR. The Staff scanner can show your room/bed, current bill, verified payments, balance, and payment history. Scanning does not make or verify a payment.',
-            'filipino' => 'Ipakiusap sa Staff na i-scan ang active tenant QR mo. Makikita rito ang room/bed, kasalukuyang bill, kumpirmadong bayad, balance, at payment history mo. Hindi nagbabayad o nagve-verify ng bayad ang pag-scan.',
-            'taglish' => 'Ask Staff to scan your active tenant QR. Makikita rito ang room/bed, current bill, verified payments, balance, at payment history mo. Hindi payment o verification ang pag-scan.',
+            'english' => 'Open QR Code Scanner in the Tenant Portal and scan only your own active tenant QR. It can show your room/bed, current bill, verified payments, balance, and payment history. Tenants cannot use it to look up another tenant, and scanning does not make or verify a payment.',
+            'filipino' => 'Buksan ang QR Code Scanner sa Tenant Portal at i-scan ang sarili mong active tenant QR. Ipinapakita nito ang room/bed, kasalukuyang bill, kumpirmadong bayad, balance, at payment history mo. Hindi puwedeng gamitin ng tenant para tingnan ang records ng ibang tenant, at hindi nagbabayad o nagve-verify ng bayad ang pag-scan.',
+            'taglish' => 'Buksan ang QR Code Scanner sa Tenant Portal at i-scan lang ang sarili mong active tenant QR. Makikita rito ang sarili mong room/bed, current bill, verified payments, balance, at history. Hindi puwedeng tingnan ang ibang tenant, at hindi payment/verification ang scan.',
         ],
         'utilities' => [
             'english' => $data['utility_answer'],
@@ -688,9 +688,9 @@ function tenant_chatbot_format_answer(string $intent, string $language, array $d
             'taglish' => 'Ang Admin/Landlady ang nagma-manage ng tenant/room records, billing, deposits, settings, at move-out approvals. Limited operational access ang Staff para sa billing/payments at hindi sila puwedeng mag-edit ng room settings. Sariling permitted records lang ang tenant. Hindi ako maglalabas ng private admin/staff account details.',
         ],
         'portal_overview' => [
-            'english' => 'The Tenant Portal includes My Home, bills/statements, payments and receipts, deposits, room and bed information, QR scanning assistance from Staff, maintenance requests, move-out requests, Help & Inquiries, announcements, notifications, and your profile. Personal account answers are limited to your own records.',
-            'filipino' => 'Kasama sa Tenant Portal ang My Home, bills/statements, payments at receipts, deposits, room/bed information, QR scanning assistance mula sa Staff, maintenance requests, move-out requests, Help & Inquiries, announcements, notifications, at profile mo. Sarili mong records lang ang gagamitin sa personal na sagot.',
-            'taglish' => 'Kasama sa Tenant Portal ang My Home, bills/statements, payments/receipts, deposits, room/bed info, QR scanning assistance from Staff, maintenance, move-out, Help & Inquiries, announcements, notifications, at profile. Sarili mong records lang ang gagamitin sa personal account answers.',
+            'english' => 'The Tenant Portal includes My Home, bills/statements, payments and receipts, deposits, room and bed information, the tenant QR scanner, maintenance requests, move-out requests, Help & Inquiries, announcements, notifications, and your profile. Personal account answers are limited to your own records.',
+            'filipino' => 'Kasama sa Tenant Portal ang My Home, bills/statements, payments at receipts, deposits, room/bed information, tenant QR scanner, maintenance requests, move-out requests, Help & Inquiries, announcements, notifications, at profile mo. Sarili mong records lang ang gagamitin sa personal na sagot.',
+            'taglish' => 'Kasama sa Tenant Portal ang My Home, bills/statements, payments/receipts, deposits, room/bed info, tenant QR scanner, maintenance, move-out, Help & Inquiries, announcements, notifications, at profile. Sarili mong records lang ang gagamitin sa personal account answers.',
         ],
         'owner_info' => [
             'english' => 'The project records and tenant-facing documentation do not provide a verified dormitory owner’s name. I will not guess from a demo account or role label. Please contact the dormitory office through Help & Inquiries.',
@@ -708,7 +708,7 @@ function tenant_chatbot_format_answer(string $intent, string $language, array $d
         'payment_status' => ['?page=payments', ['View payment status', 'Tingnan ang status ng bayad', 'View payment status']],
         'payment' => ['?page=pay', ['Open Make a Payment', 'Buksan ang Make a Payment', 'Open Make a Payment']],
         'payment_qr' => ['?page=pay', ['Open payment options', 'Buksan ang payment options', 'Open payment options']],
-        'tenant_qr' => ['?page=support', ['Ask Staff to scan your QR', 'Magtanong sa Staff para ipa-scan ang QR mo', 'Ask Staff to scan your QR']],
+        'tenant_qr' => ['?page=qr_scanner', ['Open QR Code Scanner', 'Buksan ang QR Code Scanner', 'Open QR Code Scanner']],
         'room_assignment' => ['?page=profile#room-details', ['View my room', 'Tingnan ang room ko', 'View my room']],
         'bed_availability' => ['?page=support', ['Contact the office', 'Makipag-ugnayan sa opisina', 'Contact the office']],
         'utilities' => ['?page=billing', ['View my utility charges', 'Tingnan ang utility charges ko', 'View utility charges']],
@@ -1330,7 +1330,7 @@ function tenant_chatbot_answer(string $question, array $tenant, ?string $previou
 function tenant_chatbot_widget(): void {
     global $page;
     if (($page ?? '') !== 'dashboard') {
-        echo '<link rel="stylesheet" href="assets/public-assistant.css?v=' . e((string)filemtime(__DIR__ . '/../assets/public-assistant.css')) . '">';
+        echo '<link rel="stylesheet" href="assets/tenant-chatbot.css?v=' . e((string)filemtime(__DIR__ . '/../assets/tenant-chatbot.css')) . '">';
     }
     ?>
     <div class="tenant-chatbot" data-tenant-chatbot data-csrf="<?=e(token())?>">
@@ -1386,7 +1386,7 @@ function tenant_chatbot_widget(): void {
     </div>
     <?php
     if (($page ?? '') !== 'dashboard') {
-        echo '<script src="assets/tenant-assistant.js?v=' . e((string)filemtime(__DIR__ . '/../assets/tenant-assistant.js')) . '"></script>';
+        echo '<script src="assets/tenant-chatbot.js?v=' . e((string)filemtime(__DIR__ . '/../assets/tenant-chatbot.js')) . '"></script>';
     }
 }
 

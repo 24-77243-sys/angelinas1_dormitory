@@ -36,7 +36,6 @@ function handle_action(): void {
         }
         if($action==='register') {
             if(user()) throw new RuntimeException('Sign out before registering a new account.');
-            if(($_POST['terms_agreed']??'')!=='1') throw new RuntimeException('You must accept the Terms and Conditions before creating an account.');
             $_SESSION['signup_values']=array_intersect_key($_POST,array_flip(['name','email','contact','username']));
             $identity=hash('sha256','registration|'.($_SERVER['REMOTE_ADDR']??'local'));
             query('DELETE FROM login_attempts WHERE attempted_at < ?',[time()-900]);
@@ -64,6 +63,7 @@ function handle_action(): void {
             flash('Account created. Sign in; the office will assign your room.'); redirect('login');
         }
         if ($action==='login') {
+            if(($_POST['terms_agreed']??'')!=='1') throw new RuntimeException('You must accept the Terms and Conditions before signing in.');
             $identityValue=trim((string)($_POST['username']??''));
             $identity=hash('sha256',strtolower($identityValue).'|'.($_SERVER['REMOTE_ADDR']??'local'));
             query('DELETE FROM login_attempts WHERE attempted_at < ?',[time()-900]);

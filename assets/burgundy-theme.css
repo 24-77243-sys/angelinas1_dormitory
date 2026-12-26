@@ -3252,55 +3252,13 @@ html[data-theme="light"] .admin-overview .overview-chart-point:focus-visible {
 }
 
 /* Financial report charts */
-.report-chart-grid .line-chart svg,
-.report-chart.line-chart > svg {
+.report-chart-grid .line-chart svg {
   display: block;
   width: 100%;
   max-height: 320px;
   height: auto;
   margin-inline: auto;
   overflow: visible;
-}
-
-.forecast-algorithm {
-  margin: 16px 0 22px;
-  padding: 16px 18px;
-  border: 1px solid #e5d5d8;
-  border-left: 4px solid #7b263d;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #fff 0%, #fbf7f8 100%);
-  color: #475569;
-}
-.forecast-algorithm-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.forecast-algorithm-label { color: #7b263d; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.forecast-algorithm-heading strong { color: #334155; font-size: 15px; }
-.forecast-algorithm dl { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 14px 0 10px; }
-.forecast-algorithm dl > div { min-width: 145px; }
-.forecast-algorithm dt { color: #7b263d; font-size: 10px; font-weight: 700; }
-.forecast-algorithm dd { margin: 3px 0 0; color: #334155; font-size: 12px; font-weight: 600; }
-.forecast-algorithm p { margin: 10px 0 0; color: #64748b; font-size: 12px; line-height: 1.6; }
-
-.forecast-chart {
-  width: 100%;
-  overflow-x: auto;
-}
-.forecast-chart > svg {
-  display: block;
-  width: 100%;
-  min-width: 680px;
-  height: auto;
-  font: 11px/1.3 Arial, sans-serif;
-  fill: #475569;
-}
-.forecast-chart .report-chart-background { fill: #fff; }
-.forecast-chart .report-chart-title { fill: #334155; font-size: 14px; font-weight: 700; }
-.forecast-chart .report-chart-gridline { stroke: #e3e8ef; stroke-width: 1; }
-.forecast-chart .report-chart-axis-line { fill: none; stroke: #8793a3; stroke-width: 1.2; }
-.forecast-chart .report-chart-y-label,
-.forecast-chart .report-chart-label { fill: #596579; font-size: 10px; }
-.forecast-chart circle:hover { r: 6; }
-@media (max-width: 600px) {
-  .forecast-chart > svg { min-width: 640px; }
 }
 
 @media (max-width: 760px) {

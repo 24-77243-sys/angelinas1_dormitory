@@ -86,9 +86,9 @@ function qr_management_tenant_lookup_response(): never {
         exit;
     };
     if($_SERVER['REQUEST_METHOD']!=='POST') $respond(405,['error'=>'Use POST to verify a tenant QR code.']);
-    $staffUser=user();
-    if(!$staffUser || $staffUser['role']!=='staff' || password_change_required($staffUser)) {
-        $respond(403,['error'=>'Sign in to a Staff account to scan tenant QR codes.']);
+    $tenantUser=user();
+    if(!$tenantUser || $tenantUser['role']!=='tenant' || empty($tenantUser['tenant_id']) || password_change_required($tenantUser)) {
+        $respond(403,['error'=>'Sign in to a tenant account to scan tenant QR codes.']);
     }
     $csrf=$_SERVER['HTTP_X_CSRF_TOKEN']??($_POST['csrf']??'');
     if(!is_string($csrf) || !hash_equals(token(),$csrf)) $respond(419,['error'=>'Your session expired. Reload the page and try again.']);
@@ -98,8 +98,9 @@ function qr_management_tenant_lookup_response(): never {
         $respond(404,['error'=>'This QR code is not a recognized tenant QR code.']);
     }
 
+    $tenantId=(int)($tenantUser['tenant_id']??0);
     $code=one("SELECT q.tenant_id FROM tenant_qr_codes q JOIN tenants t ON t.id=q.tenant_id WHERE q.token=? AND q.status='active' AND t.status='active'",[$match[1]]);
-    if(!$code) $respond(404,['error'=>'QR code not found. It may be invalid or revoked.']);
+    if(!$code || (int)$code['tenant_id']!==$tenantId) $respond(404,['error'=>'QR code not found. It may be invalid, revoked, or not assigned to your account.']);
     $tenantId=(int)$code['tenant_id'];
 
     $tenant=one('SELECT id,name,status FROM tenants WHERE id=?',[$tenantId]);
@@ -209,6 +210,6 @@ function qr_management_view(): void {
 }
 
 function qr_scanner_view(): void {
-    require_role(['staff']);
-    echo '<script src="assets/vendor/jsQR.js"></script><section class="panel tenant-qr-scan-panel" id="tenant-qr-scanner" data-tenant-qr-csrf="'.e(token()).'"><div class="panel-heading"><div><span class="eyebrow">QR CODE SCANNER</span><h2>Scan a tenant QR code</h2><p class="muted">Scan an active tenant QR code.</p></div></div><div class="tenant-qr-scan-grid"><div><div class="qr-preview-wrap tenant-qr-preview"><video id="tenant-qr-video" autoplay playsinline muted hidden></video></div><canvas id="tenant-qr-canvas" hidden></canvas><div class="scanner-controls"><button type="button" id="tenant-qr-start" class="primary">Start scanner</button><button type="button" id="tenant-qr-stop" disabled>Stop camera</button><button type="button" id="tenant-qr-again" hidden>Scan Another QR</button></div><label class="qr-file">Choose a QR image<input type="file" id="tenant-qr-file" accept="image/png,image/jpeg,image/webp"></label><p id="tenant-qr-status" class="scanner-note" role="status" aria-live="polite">Allow camera access, then show the complete tenant QR code to the camera. You can also scan an image.</p></div><div id="tenant-qr-result" class="tenant-qr-result" hidden aria-live="polite"></div></div></section>';
+    require_role(['tenant']);
+    echo '<script src="assets/vendor/jsQR.js"></script><section class="panel tenant-qr-scan-panel" id="tenant-qr-scanner" data-tenant-qr-csrf="'.e(token()).'"><div class="panel-heading"><div><span class="eyebrow">QR CODE SCANNER</span><h2>Scan a tenant QR code</h2><p class="muted">Scan the QR code assigned to your account.</p></div></div><div class="tenant-qr-scan-grid"><div><div class="qr-preview-wrap tenant-qr-preview"><video id="tenant-qr-video" autoplay playsinline muted hidden></video></div><canvas id="tenant-qr-canvas" hidden></canvas><div class="scanner-controls"><button type="button" id="tenant-qr-start" class="primary">Start scanner</button><button type="button" id="tenant-qr-stop" disabled>Stop camera</button><button type="button" id="tenant-qr-again" hidden>Scan Another QR</button></div><label class="qr-file">Choose a QR image<input type="file" id="tenant-qr-file" accept="image/png,image/jpeg,image/webp"></label><p id="tenant-qr-status" class="scanner-note" role="status" aria-live="polite">Allow camera access, then show the complete QR code to the camera. You can also scan an image.</p></div><div id="tenant-qr-result" class="tenant-qr-result" hidden aria-live="polite"></div></div></section>';
 }
